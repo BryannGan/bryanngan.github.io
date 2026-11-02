@@ -1407,6 +1407,7 @@ footer {
 [data-mode="chef"] #projects,
 [data-mode="chef"] #awards,
 [data-mode="chef"] #publications,
+[data-mode="chef"] #talks,
 [data-mode="chef"] #conferences,
 [data-mode="chef"] #service,
 [data-mode="chef"] #news { display: none; }
@@ -1769,6 +1770,7 @@ footer {
 [data-mode="dev"] #news,
 [data-mode="dev"] #awards,
 [data-mode="dev"] #publications,
+[data-mode="dev"] #talks,
 [data-mode="dev"] #conferences,
 [data-mode="dev"] #service,
 [data-mode="dev"] #contact,
