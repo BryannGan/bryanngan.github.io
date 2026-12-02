@@ -482,6 +482,7 @@ section[id] h2::before {
 
 .figure-gallery img {
   width: 100%;
+  height: auto;
   border-radius: 8px;
   border: 1px solid var(--border);
 }
@@ -829,11 +830,17 @@ footer {
    the prose can reference plates by number the way a paper does.
    Videos are silent, looping, inline — they behave as animated plates,
    not media players. */
+/* Two plates per row at every width above a phone: projects carry two or
+   four plates, and an auto-fit grid went to three columns on a laptop,
+   leaving the fourth plate alone on its own row. */
 .fig-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.4rem 1.5rem;
   margin: 1.5rem 0 0.5rem;
+}
+@media (max-width: 560px) {
+  .fig-grid { grid-template-columns: 1fr; }
 }
 
 .fig {
@@ -845,6 +852,10 @@ footer {
 .fig video {
   display: block;
   width: 100%;
+  /* The width/height attributes on <img> only reserve the aspect ratio;
+     without this the raw pixel height wins and a 285px-wide plate
+     renders 900-1500px tall. */
+  height: auto;
   background: var(--paper-sunk);
   border: 1px solid var(--rule);
   border-radius: 3px;
